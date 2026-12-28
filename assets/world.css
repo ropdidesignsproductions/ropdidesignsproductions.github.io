@@ -1,0 +1,88 @@
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono-Bold.ttf);font-weight:700;font-display:swap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top nav a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:7px}
+.top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--dot);text-decoration-thickness:3px;text-underline-offset:8px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+a.btn:has(svg){flex-direction:row;gap:9px}
+.world{border:0;padding:96px 0;position:relative;overflow:clip}
+.world h2{font-size:clamp(2.2rem,6vw,4.2rem)}
+.world p{font-size:1.1rem;max-width:34em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.mark{justify-self:center;width:min(360px,80%)}
+
+/* hero: the studio mark with the five worlds circling it */
+.sky{padding:40px 0 56px;background:radial-gradient(90% 90% at 75% 45%,#24306b 0,#141b42 45%,var(--bg) 100%)}
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.hero2 h1{font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:1}
+.orbit{--size:min(540px,100vw - 32px);--r:calc(var(--size) * .375);width:var(--size);height:var(--size);position:relative;justify-self:center}
+.orbit::before{content:"";position:absolute;inset:12.5%;border-radius:50%;border:2px dashed #ffffff30}
+.orbit .sun{position:absolute;inset:0;margin:auto;width:42%}
+.orbit ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;animation:turn 70s linear infinite}
+.orbit li{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(calc(var(--i) * 90deg - 90deg)) translate(var(--r)) rotate(calc(90deg - var(--i) * 90deg))}
+.orbit a{position:absolute;width:112px;margin:-48px 0 0 -56px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:.82rem;line-height:1.2;text-align:center;animation:turn 70s linear infinite reverse;transform-origin:56px 48px}
+.planet{width:clamp(58px,13vw,92px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#17303c;border:3px solid #fff;display:block;transition:transform .2s}
+.planet img{width:100%;height:100%;object-fit:cover}
+.orbit a:hover .planet,.orbit a:focus-visible .planet{transform:scale(1.18)}
+.orbit:hover ul,.orbit:hover a,.orbit:focus-within ul,.orbit:focus-within a{animation-play-state:paused}
+@keyframes turn{to{rotate:1turn}}
+@media (prefers-reduced-motion:reduce){.orbit ul,.orbit a{animation:none}}
+
+/* Slash Tips: a keyboard */
+.tips{background:#c6ff3d;color:#0b0f19}
+.tips h2{font-family:Mono,monospace;letter-spacing:-.04em}
+.tips .key{border-radius:48px;box-shadow:0 18px 0 #6d8f1c;rotate:4deg}
+.keys{list-style:none;display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:24px 0}
+.keys li{font:700 .95rem Mono,monospace;background:#fff;border:2px solid #0b0f19;border-bottom-width:6px;border-radius:10px;padding:8px 14px}
+.tips .btn{background:#0b0f19;border-color:#0b0f19;color:#fff}
+
+/* Aetheria: still water at dusk */
+.sleep{background:linear-gradient(#122a36,#1f3d48 55%,#122a36);color:#f4ece0}
+.sleep h2{font-weight:600;letter-spacing:.01em;color:#f0b45a}
+.sleep .btn{border-color:#f0b45a80;border-radius:99px}
+.moods{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;text-align:center;font-size:.9rem}
+.moods img{border-radius:50%;margin:0 auto 8px;width:min(110px,100%)}
+
+/* Bonkmoon: night on a small moon */
+.moon{background:radial-gradient(60% 45% at 50% 62%,#5a2d91 0,#2a1456 55%,#160a33 100%);text-align:center}
+.moon .title{width:min(820px,100%);margin:0 auto 16px}
+.moon .moonlogo{width:min(220px,55%);margin:0 auto 8px;filter:drop-shadow(0 0 40px #ff8a3d66)}
+.moon p{margin-inline:auto}
+.moon .btns{justify-content:center}
+.moon .btn{background:#ff8a3d;border-color:#ff8a3d;color:#24100a;border-radius:99px}
+.crew{list-style:none;padding:0;margin:32px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;font-weight:600}
+.crew img{margin-inline:auto;height:170px;width:auto;max-width:100%;object-fit:contain;transition:transform .25s}
+.crew li:hover img{transform:translateY(-12px) rotate(-4deg)}
+
+/* Apps, studio, contact */
+.apps{background:#2438c9}
+.apps .btn.mint{color:#06120d}
+.applist{list-style:none;padding:0;margin:32px 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.applist li{background:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.apphead{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.apphead img{width:72px;height:72px;border-radius:16px}
+.apphead h3{font-size:2rem;margin:0}
+.applist p{flex:1;margin:0 0 8px;font-size:1rem}
+.applist .cost{flex:none}
+.cost b{font:700 2rem Outfit,sans-serif}
+.applist .btns{margin-top:8px}
+.bundle{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;border:2px solid var(--gold);border-radius:24px;padding:12px 28px;background:var(--bg)}
+.apps a.more{color:#fff}
+.plain{background:var(--bg)}
+.plain .split{align-items:start}
+.plain h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.talk{background:#f26b1d;color:#1d0b02}
+.talk .split{align-items:start}
+.talk form{background:var(--bg);color:var(--ink);border-radius:24px;padding:28px}
+.talk form label{display:block;margin-bottom:14px}
+.talk form button{width:100%}
+#formmsg{min-height:1.6em;margin:12px 0 0;font-size:1rem}
+
+/* apps page and footer */
+.intro{border:0;padding:56px 0 32px}
+.sub{display:flex;flex-wrap:wrap;gap:8px 24px}
+.sign{display:flex;flex-direction:column;align-items:center;margin-bottom:40px;text-align:center}
+footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-right:-.3em}
+.sign small{display:block;font:500 .9rem Jakarta,sans-serif;letter-spacing:0;color:var(--mute)}
+
+@media (max-width:900px){.applist{grid-template-columns:minmax(0,1fr)}.split,.hero2{grid-template-columns:minmax(0,1fr)}.flip>.mark{order:2}.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.world{padding:64px 0}.hero2{text-align:center}.hero2 p{margin-inline:auto}.hero2 .btns{justify-content:center}}
+@media (max-width:560px){.world{padding:52px 0}.sky{padding:24px 0 40px}.crew{grid-template-columns:repeat(3,minmax(0,1fr))}.crew img{height:110px}.orbit a{font-size:.72rem}}
