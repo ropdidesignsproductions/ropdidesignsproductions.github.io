@@ -86,3 +86,32 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 
 @media (max-width:900px){.applist{grid-template-columns:minmax(0,1fr)}.split,.hero2{grid-template-columns:minmax(0,1fr)}.flip>.mark{order:2}.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.world{padding:64px 0}.hero2{text-align:center}.hero2 p{margin-inline:auto}.hero2 .btns{justify-content:center}}
 @media (max-width:560px){.world{padding:52px 0}.sky{padding:24px 0 40px}.crew{grid-template-columns:repeat(3,minmax(0,1fr))}.crew img{height:110px}.orbit a{font-size:.72rem}}
+/* phones: compact, like the Bonkmoon site */
+@media (max-width:600px){
+.world{padding:32px 0}
+.sky{padding:18px 0 24px}
+.world h2,.plain h2{font-size:1.6rem}
+.world p{font-size:.95rem}
+.hero2{gap:8px}.hero2 h1{font-size:2rem}
+.orbit{--size:min(300px,100vw - 28px)}
+.planet{width:54px}
+.orbit a{margin:-36px 0 0 -48px;width:96px;transform-origin:48px 36px;gap:3px;font-size:.7rem}
+.split{gap:20px}
+.mark{width:150px}
+.tips .key{border-radius:26px;box-shadow:0 9px 0 #6d8f1c}
+.keys{gap:8px;margin:14px 0}.keys li{font-size:.78rem;padding:5px 9px;border-bottom-width:4px}
+.moods{margin-top:20px;gap:10px;font-size:.75rem}.moods img{width:68px;margin-bottom:4px}
+.moon .moonlogo{width:120px}.moon .title{width:min(300px,90%)}
+.crew{margin:16px 0;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr));font-size:.75rem}.crew img{height:80px}
+.applist{margin:18px 0 12px;gap:12px}.applist li{padding:16px;border-radius:18px}
+.apphead{gap:10px;margin-bottom:8px}.apphead img{width:46px;height:46px;border-radius:11px}.apphead h3{font-size:1.35rem}
+.applist p{font-size:.9rem}.cost b{font-size:1.45rem}
+.bundle{padding:8px 16px 14px;border-radius:18px}.bundle .btn{width:100%}
+.talk form{padding:16px;border-radius:18px}.talk form label{margin-bottom:10px}
+.sign{margin-bottom:24px}.sign img{width:96px;height:auto}footer .sign span{font-size:1.4rem}
+}
+@media (max-width:600px){
+.top nav{justify-content:space-between;gap:6px;font-size:.74rem}
+.top nav a::before{width:6px;height:6px;margin-right:4px}
+.applist p:not(.cost) b:last-of-type{display:block;margin-top:8px}
+}

@@ -77,3 +77,21 @@ input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;pa
 @media (max-width:560px){header.top{position:static}.top nav{margin-left:0;gap:0 16px}section{padding:52px 0}.app{padding:20px}ol.steps{grid-template-columns:minmax(0,1fr)}.btns .btn{width:100%}}
 .keytool{border:2px solid var(--mint);border-radius:14px;padding:12px 16px;background:#10261f}
 .nosync{border-left:4px solid var(--gold,#e6b84c);padding:6px 0 6px 12px}
+/* phones: compact, like the Bonkmoon site */
+@media (max-width:600px){
+body{font-size:14px;line-height:1.55}
+.wrap{width:calc(100% - 28px)}
+h1{font-size:1.85rem}h2{font-size:1.45rem}h3{font-size:1.15rem}
+section{padding:32px 0}
+header.top .wrap{gap:2px;padding:8px 0}
+.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin-left:0;gap:14px;font-size:.82rem;white-space:nowrap;scrollbar-width:none}
+.hero{padding:24px 0 32px;gap:20px}.hero p{font-size:1rem}.hero img{width:150px}
+.btns{gap:8px;margin-top:14px}
+.btn{min-height:44px;padding:4px 14px;font-size:.86rem}
+.btns .btn{width:auto;flex:1 1 calc(50% - 8px)}
+.app{padding:16px}
+input,select,textarea{font-size:16px}
+footer{padding:28px 0;font-size:.82rem}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow-wrap:anywhere}
+footer .cols>:last-child{grid-column:1/-1}
+}
