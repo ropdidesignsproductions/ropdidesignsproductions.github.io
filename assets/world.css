@@ -115,3 +115,5 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 .top nav a::before{width:6px;height:6px;margin-right:4px}
 .applist p:not(.cost) b:last-of-type{display:block;margin-top:8px}
 }
+.appsmark{width:96px;height:96px;border-radius:22px;margin-bottom:14px}
+@media (max-width:600px){.appsmark{width:60px;height:60px;border-radius:14px}}

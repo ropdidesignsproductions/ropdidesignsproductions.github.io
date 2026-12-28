@@ -95,3 +95,12 @@ footer{padding:28px 0;font-size:.82rem}
 footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow-wrap:anywhere}
 footer .cols>:last-child{grid-column:1/-1}
 }
+body{-webkit-user-select:none;user-select:none}
+input,textarea,dd,code,pre{-webkit-user-select:text;user-select:text}
+.totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:rgba(11,15,25,.9);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px #0006}
+.totop[hidden]{display:none}
+.totop:hover{border-color:var(--gold);color:var(--gold)}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-block;margin:0 0 14px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+@media (max-width:600px){.totop{right:12px;width:42px;height:42px}}
