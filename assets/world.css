@@ -42,7 +42,7 @@ a.btn:has(svg){flex-direction:row;gap:9px}
 .moods{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;text-align:center;font-size:.9rem}
 .moods img{border-radius:50%;margin:0 auto 8px;width:min(110px,100%)}
 
-/* Bonkmoon: night on a small moon */
+/* SluggyMoon: night on a small moon */
 .moon{background:radial-gradient(60% 45% at 50% 62%,#5a2d91 0,#2a1456 55%,#160a33 100%);text-align:center}
 .moon .title{width:min(820px,100%);margin:0 auto 16px}
 .moon .moonlogo{width:min(220px,55%);margin:0 auto 8px;filter:drop-shadow(0 0 40px #ff8a3d66)}
@@ -86,7 +86,7 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 
 @media (max-width:900px){.applist{grid-template-columns:minmax(0,1fr)}.split,.hero2{grid-template-columns:minmax(0,1fr)}.flip>.mark{order:2}.moods{grid-template-columns:repeat(3,minmax(0,1fr))}.world{padding:64px 0}.hero2{text-align:center}.hero2 p{margin-inline:auto}.hero2 .btns{justify-content:center}}
 @media (max-width:560px){.world{padding:52px 0}.sky{padding:24px 0 40px}.crew{grid-template-columns:repeat(3,minmax(0,1fr))}.crew img{height:110px}.orbit a{font-size:.72rem}}
-/* phones: compact, like the Bonkmoon site */
+/* phones: compact, like the SluggyMoon site */
 @media (max-width:600px){
 .world{padding:32px 0}
 .sky{padding:18px 0 24px}

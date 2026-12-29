@@ -77,7 +77,7 @@ input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;pa
 @media (max-width:560px){header.top{position:static}.top nav{margin-left:0;gap:0 16px}section{padding:52px 0}.app{padding:20px}ol.steps{grid-template-columns:minmax(0,1fr)}.btns .btn{width:100%}}
 .keytool{border:2px solid var(--mint);border-radius:14px;padding:12px 16px;background:#10261f}
 .nosync{border-left:4px solid var(--gold,#e6b84c);padding:6px 0 6px 12px}
-/* phones: compact, like the Bonkmoon site */
+/* phones: compact, like the SluggyMoon site */
 @media (max-width:600px){
 body{font-size:14px;line-height:1.55}
 .wrap{width:calc(100% - 28px)}
