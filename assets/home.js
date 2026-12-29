@@ -12,8 +12,11 @@ form.onsubmit = async e => {
     });
     const answer = await r.json();
     if (!r.ok || !answer.ok) throw new Error(answer.error);
+    // branded "we have your enquiry" email; the enquiry is already delivered, so a failure here is ignored
+    fetch('https://script.google.com/macros/s/AKfycbxOJFS5jw1vww6fDzvsr_i-1FycjBKGbwcpXGlFkm7EXkrSfT60gQGoVP6QWSxMiQWm0g/exec',
+      { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) }).catch(() => {});
     form.reset();
-    note.textContent = 'Enquiry sent. Thank you, we will reply by email.';
+    note.textContent = 'Enquiry sent. Thank you, we will reply by email within 48 hours.';
   } catch {
     note.textContent = 'Your enquiry was not sent. Your message is still here, so please try again in a few minutes.';
   }
