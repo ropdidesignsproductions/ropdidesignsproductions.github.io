@@ -5,13 +5,13 @@ form.onsubmit = async e => {
   button.disabled = true;
   note.textContent = 'Sending…';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/ropdidesignsproductions@gmail.com', {
+    const r = await fetch('https://formspree.io/f/xoewrygj', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, _subject: `Website enquiry: ${data.topic}`, _template: 'table' }),
+      body: JSON.stringify({ ...data, _subject: `Website enquiry: ${data.topic}` }),
     });
     const answer = await r.json();
-    if (!r.ok || String(answer.success) !== 'true') throw new Error(answer.message);
+    if (!r.ok || !answer.ok) throw new Error(answer.error);
     form.reset();
     note.textContent = 'Enquiry sent. Thank you, we will reply by email.';
   } catch {
