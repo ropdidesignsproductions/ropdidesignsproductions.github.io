@@ -16,7 +16,10 @@ a.btn:has(svg){flex-direction:row;gap:9px}
 .hero2 h1{font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:1}
 .orbit{--size:min(540px,100vw - 32px);--r:calc(var(--size) * .375);width:var(--size);height:var(--size);position:relative;justify-self:center}
 .orbit::before{content:"";position:absolute;inset:12.5%;border-radius:50%;border:2px dashed #ffffff30}
-.orbit .sun{position:absolute;inset:0;margin:auto;width:42%}
+.orbit .sun{position:absolute;inset:0;margin:auto;width:42%;height:42%;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.sun img{width:100%}
+.sun .clip{position:absolute;left:-24%;top:-24%;width:148%;max-width:none;pointer-events:none}
+.sun.playing>img:first-child{visibility:hidden}
 .orbit ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;animation:turn 70s linear infinite}
 .orbit li{position:absolute;top:50%;left:50%;width:0;height:0;transform:rotate(calc(var(--i) * 72deg - 90deg)) translate(var(--r)) rotate(calc(90deg - var(--i) * 72deg))}
 .orbit a{position:absolute;width:112px;margin:-48px 0 0 -56px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-size:.82rem;line-height:1.2;text-align:center;animation:turn 70s linear infinite reverse;transform-origin:56px 48px}
@@ -137,3 +140,5 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 @media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.jump{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.set h3{font-size:1.25rem}}
 /* six menu items: keep them all on screen on phones */
 @media (max-width:600px){.top nav{flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:.78rem}.top nav a{min-height:34px}}
+/* the ring list covers the whole orbit: let taps reach the logo underneath */
+.orbit ul{pointer-events:none}.orbit a{pointer-events:auto}

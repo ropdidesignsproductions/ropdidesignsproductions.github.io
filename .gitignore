@@ -2,3 +2,7 @@ _apps/
 _tools/
 RELEASE.md
 *.docx
+# saved locally, not published
+assets/anim/*.mp4
+assets/anim/ropdi-tap.mp3
+assets/anim/ropdi-reveal.mp3

@@ -29,3 +29,22 @@ const spy = new IntersectionObserver(seen => seen.forEach(s => {
   if (s.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + s.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('section.world').forEach(el => spy.observe(el));
+
+// touch the studio mark: sound and a quick spin
+const sun = document.querySelector('.sun'), tap = new Audio('assets/anim/ropdi-tap-bass.mp3');
+tap.preload = 'none';
+sun.onclick = () => {
+  tap.currentTime = 0;
+  tap.play().catch(() => {});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // a fresh address each time, so the clip starts from its first frame
+  const clip = new Image();
+  clip.className = 'clip'; clip.alt = '';
+  clip.onload = () => {
+    sun.querySelector('.clip')?.remove();
+    sun.append(clip); sun.classList.add('playing');
+    clearTimeout(sun.done);
+    sun.done = setTimeout(() => { clip.remove(); sun.classList.remove('playing'); }, 4200);
+  };
+  clip.src = 'assets/anim/ropdi-centre.webp?' + Date.now();
+};
