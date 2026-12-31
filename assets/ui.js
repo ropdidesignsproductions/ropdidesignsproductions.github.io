@@ -16,14 +16,26 @@ for (const type of ['copy', 'cut', 'contextmenu', 'dragstart'])
 // tap a logo: play its sound and run its animation once (one sound at a time)
 const fxBase = document.currentScript.src.replace(/ui\.js.*$/, 'anim/fx/'), sounds = {};
 let playing;
+// fetch every sound up front, so the first tap is not late
+addEventListener('load', () => document.querySelectorAll('[data-fx], .brand img').forEach(el => {
+  const name = el.dataset.fx || 'mark';
+  (sounds[name] ||= new Audio(fxBase + name + '.mp3?v=5')).preload = 'auto';
+}));
 function playFx(el, name) {
   playing?.pause();
-  playing = sounds[name] ||= new Audio(fxBase + name + '.mp3');
+  playing = sounds[name] ||= new Audio(fxBase + name + '.mp3?v=5');
   playing.currentTime = 0;
-  playing.play().catch(() => {});
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
-  clearTimeout(el.fxDone);
-  el.fxDone = setTimeout(() => el.classList.remove('on'), 2600);
+  el.classList.remove('on'); clearTimeout(el.fxDone); clearTimeout(el.fxLate);
+  // the movement starts when the sound really starts (or anyway, if sound is blocked)
+  const go = () => {
+    clearTimeout(el.fxLate);
+    if (el.classList.contains('on')) return;
+    void el.offsetWidth; el.classList.add('on');
+    el.fxDone = setTimeout(() => el.classList.remove('on'), 3000);
+  };
+  playing.addEventListener('playing', go, { once: true });
+  el.fxLate = setTimeout(go, 700);
+  playing.play().catch(go);
 }
 document.querySelectorAll('[data-fx]').forEach(el => el.onclick = () => playFx(el, el.dataset.fx));
 document.querySelector('.brand img')?.addEventListener('click', e => { e.preventDefault(); playFx(e.currentTarget, 'mark'); });

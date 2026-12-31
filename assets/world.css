@@ -151,19 +151,20 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 .moods .fx{width:min(110px,100%);margin:0 auto 8px}.moods svg{display:block;width:100%}
 .moods svg *{transform-box:fill-box;transform-origin:center}
 .crew .fx{margin-inline:auto;width:100%}.crew .fx>img{width:auto}
-.fx-tips.on>img{animation:press .7s ease 2}
-@keyframes press{30%{translate:0 16px;box-shadow:0 2px 0 #6d8f1c;filter:brightness(1.18)}}
-.fx-sleep.on>img{animation:fall 1.1s cubic-bezier(.4,0,.2,1),glow 2.2s ease}
-@keyframes fall{0%{translate:0 -30px}45%{translate:0 8px;scale:1.04 .95}100%{translate:0 0}}
+.fx-tips.on>img{animation:press .45s ease}
+@keyframes press{20%{translate:0 16px;box-shadow:0 2px 0 #6d8f1c;filter:brightness(1.18)}}
+.fx-sleep.on>img{animation:fall .6s cubic-bezier(.4,0,.2,1),glow 1.4s ease}
+@keyframes fall{0%{translate:0 -20px}20%{translate:0 8px;scale:1.04 .95}100%{translate:0 0}}
 @keyframes glow{45%{filter:drop-shadow(0 0 26px #f0b45a) brightness(1.15)}}
 .fx-sleep>i{width:60%;height:12%;margin:-6% 0 0 -30%;top:52%;border:2px solid #f0b45a;border-radius:50%}
-.fx-sleep.on>i{animation:ripple 1.6s ease-out .45s}.fx-sleep.on>i:nth-of-type(2){animation-delay:.75s}.fx-sleep.on>i:nth-of-type(3){animation-delay:1.05s}
+.fx-sleep.on>i{animation:ripple 1.3s ease-out .1s}.fx-sleep.on>i:nth-of-type(2){animation-delay:.35s}.fx-sleep.on>i:nth-of-type(3){animation-delay:.6s}
 @keyframes ripple{0%{opacity:.9;scale:.2}100%{opacity:0;scale:1.7}}
 .fx-moon.on>img{animation:boing 1.2s ease}
 @keyframes boing{15%{scale:1.2 .78;translate:0 18px}35%{scale:.86 1.16;translate:0 -36px;rotate:-10deg}55%{scale:1.12 .9;translate:0 8px}72%{scale:.96 1.05;translate:0 -10px;rotate:5deg}}
 .fx-nubbi.on>img{animation:hop .6s ease 3}
 @keyframes hop{20%{scale:1.1 .85}55%{translate:0 -34px;scale:.93 1.1}80%{scale:1.06 .94}}
-.fx-knotty.on>img{animation:lean 1.8s ease}
+.fx-knotty.on>img{animation:lean .9s ease,slap .3s ease 1.45s}
+@keyframes slap{30%{rotate:18deg;scale:1.1 .92}70%{rotate:-5deg}}
 @keyframes lean{20%{rotate:-14deg}45%{rotate:11deg}65%{rotate:-7deg}82%{rotate:3deg}}
 .fx-starla.on>img{animation:zip 2s ease-in-out}
 @keyframes zip{15%{translate:-22px -20px;rotate:-12deg}35%{translate:24px -32px;rotate:12deg}55%{translate:-16px -12px;rotate:-6deg}75%{translate:10px -22px}}
@@ -196,8 +197,8 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 @keyframes flicker{from{scale:.94 1.08;rotate:-3deg}to{scale:1.06 .94;rotate:3deg}}
 .fx-fire.on .gust{animation:gust .9s ease-in-out 2}.fx-fire.on .g1{animation-delay:.15s}.fx-fire.on .g2{animation-delay:.3s}
 @keyframes gust{50%{translate:14px 0;opacity:.35}}
-.fx-breath.on :is(.core,.ring){animation:breathe 2.2s ease-in-out}.fx-breath.on .r1{animation-delay:.12s}.fx-breath.on .r2{animation-delay:.24s}
-@keyframes breathe{45%{scale:1.3}}
+.fx-breath.on :is(.core,.ring){animation:breathe 2.4s ease-in-out}.fx-breath.on .r1{animation-delay:.12s}.fx-breath.on .r2{animation-delay:.24s}
+@keyframes breathe{70%{scale:1.3}}
 .fx-shuffle.on .cross{stroke-dasharray:200;animation:draw 1s ease}.fx-shuffle.on .c2{animation-delay:.25s}
 @keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
 .fx-shuffle.on .dot{animation:breathe .5s ease 3}
@@ -205,3 +206,5 @@ footer .sign span{font:700 2rem Outfit,sans-serif;letter-spacing:.3em;margin-rig
 .brand img{cursor:pointer;border-radius:50%}.brand img.on{animation:whirl 1.1s cubic-bezier(.2,.8,.3,1)}
 .tap-hint{font-size:.9rem;opacity:.75}
 @media (prefers-reduced-motion:reduce){.fx *,.brand img{animation:none!important}}
+/* bursts land on each sound's sparkle or zap */
+.fx.fx-apps.on>i{animation-delay:0s}.fx.fx-books.on>i{animation-delay:1s}.fx.fx-bibbo.on>i{animation-delay:1s}.fx.fx-starla.on>i{animation-delay:.3s}
