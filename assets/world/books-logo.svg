@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#0b0f19"/>
+<!-- pages rising from an open book, in the studio swirl colours -->
+<g fill="none" stroke-width="17" stroke-linecap="round">
+<path d="M197 262C186 190 140 150 82 152" stroke="#e8453c"/>
+<path d="M199 252C194 170 168 118 122 98" stroke="#f26b1d"/>
+<path d="M200 244C198 170 206 122 232 80" stroke="#f5b62e"/>
+<path d="M202 252C212 180 240 136 290 114" stroke="#36c994"/>
+<path d="M204 262C224 200 262 170 320 166" stroke="#2f9be8"/>
+</g>
+<g fill="#f5b62e"><circle cx="266" cy="72" r="8"/></g>
+<circle cx="90" cy="110" r="7" fill="#d9489b"/>
+<circle cx="326" cy="124" r="6" fill="#8a56d8"/>
+<!-- the book -->
+<path d="M62 210C112 196 164 204 200 236C236 204 288 196 338 210V304C288 292 238 298 200 326C162 298 112 292 62 304Z" fill="#8a56d8"/>
+<path d="M76 208C122 196 166 208 196 240V306C166 282 122 274 76 282Z" fill="#fff7ea"/>
+<path d="M324 208C278 196 234 208 204 240V306C234 282 278 274 324 282Z" fill="#f4ece0"/>
+<g fill="none" stroke="#c9b99c" stroke-width="6" stroke-linecap="round">
+<path d="M100 232C126 230 150 237 170 250M100 254C126 252 150 259 170 272"/>
+<path d="M300 232C274 230 250 237 230 250M300 254C274 252 250 259 230 272"/>
+</g>
+</svg>
