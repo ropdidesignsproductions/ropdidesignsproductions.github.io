@@ -31,7 +31,7 @@ const spy = new IntersectionObserver(seen => seen.forEach(s => {
 document.querySelectorAll('section.world').forEach(el => spy.observe(el));
 
 // touch the studio mark: sound and a quick spin
-const sun = document.querySelector('.sun'), tap = new Audio('assets/anim/ropdi-tap-bass.mp3');
+const sun = document.querySelector('.sun'), tap = new Audio('assets/anim/ropdi-tap-reveal.mp3');
 tap.preload = 'none';
 sun.onclick = () => {
   tap.currentTime = 0;
